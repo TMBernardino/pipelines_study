@@ -1,0 +1,11 @@
+stages:
+- validate 
+
+build_image:
+  stage: validate
+  image: python:3.12-slim
+  script:
+    - python -m py_compile $(find . -name "*.py")
+  rules:
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  - if: '$CI_COMMIT_BRANCH'
